@@ -1,0 +1,21 @@
+# Node / Web Prototype
+node_modules/
+dist/
+.vite/
+
+# KiCad backups & lock files
+*.kicad_pcb-bak
+*.kicad_sch-bak
+~*.lck
+fp-info-cache
+
+# Arduino / Build artifacts
+build/
+.pio/
+*.bin
+*.elf
+
+# OS / Editor
+.DS_Store
+.vscode/
+__pycache__/
