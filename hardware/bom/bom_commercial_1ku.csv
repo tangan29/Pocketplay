@@ -1,0 +1,10 @@
+Subsystem,Part,Purpose,Unit_INR_Est,Pricing_Status,Source
+Main SoC Module,ESP32-S31-WROOM-3-N16R16V (16MB Flash / 16MB PSRAM),Wi-Fi 6 + BT Classic A2DP + LE Audio + USB 2.0 HS OTG + 2D PPA,540,Distributor 1ku Est. (785 1pc),DigiKey India
+Display + Cap Touch,2.8" 480x320 IPS TFT (ST7796S) + GT911/FT6236 Glass Lens,Flush capacitive touchscreen + wide viewing angle + LVGL UI,1100,Est. Volume / Quote Req.,Shenzhen/India Display Vendor
+Audio Codec + HP Amp,ES8388 + TI TPA6132A2,Low-noise I2S DAC + FM analog-in mixing + pop-free headphone stage,195,Est. Volume / Quote Req.,Mouser/LCSC 1ku
+FM Radio Receiver,RDA5807M Bare IC (MSOP-10) + RF Matching Network,Dedicated 76-108 MHz stereo FM tuner with independent antenna,38,Est. Volume / Quote Req.,LCSC 1ku
+USB-C PD & Role Switch,FUSB302B TCPC + USBLC6-2SC6 ESD + VBUS Load Switch,USB-C UFP/DFP + PD DR_Swap for simultaneous charge + UAC audio,115,Est. Volume / Quote Req.,DigiKey/Mouser 1ku
+Power Path & Boost PMIC,TI BQ24075 + TPS61099 5V Boost + 3.3V Buck + MAX17048 Gauge,Safe battery charging + accurate SoC % + 5V VBUS for USB-C DAC,280,Est. Volume / Quote Req.,TI / ADI Distributor 1ku
+LiPo Battery Pack,3.7V 1800 mAh 504052 Prismatic LiPo w/ NTC + Seiko Protection,18-22 hr playback target + thermal-monitored cell,340,Est. Volume / Quote Req.,BIS-certified cell vendor
+PCB Connectors & Tactile Deck,4-Layer ENIG PCBA + USB-C 16P + TF-015 microSD + Alps Switches,High-reliability SMT assembly + crisp 160gf tactile feedback,420,Est. Volume / Quote Req.,EMS PCBA 1ku
+Industrial Chassis,CNC 6061-T6 Bead-Blasted Anodized Aluminum + PC RF Window + Torx T5,Matte housing (Graphite/Silver/Cream/Black) + repairable shell,835,Est. Volume / Quote Req.,CNC/Anodizing vendor 1ku

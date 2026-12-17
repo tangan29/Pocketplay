@@ -1,0 +1,10 @@
+Subsystem,Part,Purpose,Unit_INR,Pricing_Status,Source
+Main MCU + BT Classic,ESP32-WROVER-E-N4R8 (or ESP32 DevKit v1 for bench),Dual-core MCU + Wi-Fi + BT Classic A2DP/AVRCP + 8MB PSRAM,519,Distributor 1pc INR,DigiKey India (N4R8)
+Display + Touch,2.8" 240x320 SPI TFT (ILI9341) + Touch Module,Compact display with SPI interface,885,Verified Retail INR,Robu.in (2.8" SPI TFT)
+Audio DAC,PCM5102A I2S Stereo DAC Module (GY-PCM5102),32-bit/384 kHz I2S DAC for local line/headphone output,269,Verified Retail INR,Robu.in (GY-PCM5102)
+FM Radio Receiver,RDA5807M Stereo FM Tuner Module (RRD-102 v2.0),76-108 MHz I2C digital FM receiver with RSSI & RDS,69,Verified Retail INR,Robu.in
+Battery Charger + Protection,TP4056 + DW01A + FS8205A Circuit,1A 1S Li-Ion linear charger + overcharge/overdischarge protection,42,Verified Retail INR,Evelta
+LiPo Battery,3.7V 1500 mAh 1S LiPo w/ PCM (WLY103443),Compact rechargeable cell (12-16 hr target playback),289,Verified Retail INR,Robu.in
+USB-C & microSD Sockets,16-pin SMD USB-C + Push-Push microSD Slot (TF-015),Charging/UART bridge + expandable FAT32 music storage,45,Verified Retail INR,Evelta + LCSC TF-015
+4-Layer PCB + Passives + Switches,Custom FR4 4L PCB (proto qty) + LDO + SMD passives + 7x switches,Main interconnect + 3.3V regulation + hardware controls,390,Est. Volume / Quote Req.,Indian PCB fab / Evelta
+Enclosure (MVP),3D-Printed SLA Matte Resin / SLS Nylon Enclosure,Rapid mechanical validation without CNC/injection tooling,450,Est. Volume / Quote Req.,Local SLA/SLS prototype
