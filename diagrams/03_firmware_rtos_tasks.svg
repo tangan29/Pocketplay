@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+
+  <style>
+    .bg { fill: #0d1117; }
+    .grid { stroke: #161b22; stroke-width: 1; }
+    .title { font: 700 22px 'Inter', system-ui, sans-serif; fill: #f0f6fc; }
+    .subtitle { font: 400 13px 'Inter', system-ui, sans-serif; fill: #8b949e; }
+    .box { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 10; }
+    .box-accent { fill: #1c2128; stroke: #e07a38; stroke-width: 2; rx: 10; }
+    .box-blue { fill: #151d2a; stroke: #58a6ff; stroke-width: 1.5; rx: 10; }
+    .box-green { fill: #132119; stroke: #3fb950; stroke-width: 1.5; rx: 10; }
+    .box-purple { fill: #1d1829; stroke: #a371f7; stroke-width: 1.5; rx: 10; }
+    .hdr { font: 700 14px 'Inter', system-ui, sans-serif; fill: #f0f6fc; }
+    .txt { font: 400 10.5px 'JetBrains Mono', monospace, sans-serif; fill: #c9d1d9; }
+    .mut { font: 400 11px 'Inter', system-ui, sans-serif; fill: #8b949e; }
+    .tag { font: 700 11px 'JetBrains Mono', monospace, sans-serif; fill: #e07a38; }
+    .wire { stroke: #58a6ff; stroke-width: 2; fill: none; }
+    .wire-orange { stroke: #e07a38; stroke-width: 2; fill: none; }
+    .wire-green { stroke: #3fb950; stroke-width: 2; fill: none; }
+    .wire-gray { stroke: #6e7681; stroke-width: 1.5; stroke-dasharray: 5,4; fill: none; }
+  </style>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e07a38"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+<rect class="bg" width="1200" height="620"/>
+<text x="32" y="42" class="title">03 · Dual-Core FreeRTOS Firmware Architecture</text>
+<text x="32" y="64" class="subtitle">Deterministic Core Isolation: Core 0 (Network/UI/Input) + Core 1 (5ms Audio DSP & I2S DMA)</text>
+
+  <rect x="40" y="105" width="520" height="470" class="box-blue"/>
+  <text x="64" y="138" class="tag">CORE 0 · APPLICATION &amp; CONNECTIVITY</text>
+  <text x="64" y="162" class="hdr">Arduino loop() + Async Network Tasks</text>
+
+  <rect x="64" y="185" width="472" height="80" class="box"/>
+  <text x="84" y="212" class="hdr">WifiSyncManager (wifi_sync.cpp)</text>
+  <text x="84" y="234" class="txt">SoftAP / STA HTTP Dashboard (port 80) + REST /api/* + ArduinoOTA</text>
+
+  <rect x="64" y="280" width="472" height="80" class="box"/>
+  <text x="84" y="307" class="hdr">UiManager &amp; Serial CLI (ui_manager.cpp)</text>
+  <text x="84" y="329" class="txt">TFT_eSPI / LVGL 480x320 Renderer + 115200 baud Telemetry CLI</text>
+
+  <rect x="64" y="375" width="472" height="80" class="box"/>
+  <text x="84" y="402" class="hdr">InputPowerManager &amp; Storage (input_power.cpp, storage_manager.cpp)</text>
+  <text x="84" y="424" class="txt">25ms Debounced Switches + Battery ADC + FAT32 microSD Scanner</text>
+
+  <rect x="64" y="470" width="472" height="80" class="box"/>
+  <text x="84" y="497" class="hdr">FmRadio Driver (fm_radio.cpp)</text>
+  <text x="84" y="519" class="txt">RDA5807M I2C (0x10/0x11) Seek/Tune/RSSI + Virtual DevKit Fallback</text>
+
+  <rect x="640" y="105" width="520" height="470" class="box-accent"/>
+  <text x="664" y="138" class="tag">CORE 1 · REAL-TIME AUDIO DSP (PINNED PRIORITY 3)</text>
+  <text x="664" y="162" class="hdr">audioTask() — 5ms Tick Period (xTaskCreatePinnedToCore)</text>
+
+  <rect x="664" y="195" width="472" height="90" class="box"/>
+  <text x="684" y="222" class="hdr">1. Source Decode / Synth Stage</text>
+  <text x="684" y="244" class="txt">microSD WAV/MP3 Ring Buffer OR Cmaj9 Polyphonic Synth</text>
+  <text x="684" y="264" class="mut">128-frame stereo blocks @ 44.1 kHz / 16-bit PCM</text>
+
+  <rect x="664" y="305" width="472" height="110" class="box-purple"/>
+  <text x="684" y="332" class="hdr">2. 5-Band Biquad IIR Equalizer (audio_engine.cpp)</text>
+  <text x="684" y="354" class="txt">60 Hz | 230 Hz | 910 Hz | 3.6 kHz | 14 kHz (Q = 1.1)</text>
+  <text x="684" y="376" class="txt">Direct Form II Transposed · RBJ Peaking Filter Coeffs</text>
+  <text x="684" y="398" class="mut">Presets: Flat, Warm, Rock, Vocal, Bass Boost (+Perceptual Vol)</text>
+
+  <rect x="664" y="435" width="472" height="110" class="box-green"/>
+  <text x="684" y="462" class="hdr">3. I2S0 DMA / Internal DAC Output</text>
+  <text x="684" y="484" class="txt">8x 256-sample DMA buffers (APLL locked) -> PCM5102A / ES8388</text>
+  <text x="684" y="506" class="txt">Fallback: ESP32 Internal 8-bit DAC (GPIO25/26) or Telemetry</text>
+
+  <path d="M 560 225 L 640 225" class="wire-orange" marker-end="url(#arr-o)"/>
+  <path d="M 560 415 L 640 415" class="wire" marker-end="url(#arr-b)"/>
+
+</svg>

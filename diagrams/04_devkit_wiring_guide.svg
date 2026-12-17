@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+
+  <style>
+    .bg { fill: #0d1117; }
+    .grid { stroke: #161b22; stroke-width: 1; }
+    .title { font: 700 22px 'Inter', system-ui, sans-serif; fill: #f0f6fc; }
+    .subtitle { font: 400 13px 'Inter', system-ui, sans-serif; fill: #8b949e; }
+    .box { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 10; }
+    .box-accent { fill: #1c2128; stroke: #e07a38; stroke-width: 2; rx: 10; }
+    .box-blue { fill: #151d2a; stroke: #58a6ff; stroke-width: 1.5; rx: 10; }
+    .box-green { fill: #132119; stroke: #3fb950; stroke-width: 1.5; rx: 10; }
+    .box-purple { fill: #1d1829; stroke: #a371f7; stroke-width: 1.5; rx: 10; }
+    .hdr { font: 700 14px 'Inter', system-ui, sans-serif; fill: #f0f6fc; }
+    .txt { font: 400 10.5px 'JetBrains Mono', monospace, sans-serif; fill: #c9d1d9; }
+    .mut { font: 400 11px 'Inter', system-ui, sans-serif; fill: #8b949e; }
+    .tag { font: 700 11px 'JetBrains Mono', monospace, sans-serif; fill: #e07a38; }
+    .wire { stroke: #58a6ff; stroke-width: 2; fill: none; }
+    .wire-orange { stroke: #e07a38; stroke-width: 2; fill: none; }
+    .wire-green { stroke: #3fb950; stroke-width: 2; fill: none; }
+    .wire-gray { stroke: #6e7681; stroke-width: 1.5; stroke-dasharray: 5,4; fill: none; }
+  </style>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e07a38"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+<rect class="bg" width="1200" height="620"/>
+<text x="32" y="42" class="title">04 · ESP32 DevKit Bench Wiring Guide (BOARD_PROFILE_DEVKIT_TEST)</text>
+<text x="32" y="64" class="subtitle">Pin-for-Pin Breadboard Connections for Testing Pocketplay.ino on a Standard ESP32 DevKit v1</text>
+
+  <rect x="430" y="110" width="340" height="460" class="box-accent"/>
+  <text x="455" y="142" class="tag">BENCH CONTROLLER</text>
+  <text x="455" y="166" class="hdr">ESP32 DevKit v1 (30/38-Pin)</text>
+  <text x="455" y="196" class="txt">GPIO2   -> Onboard Status LED</text>
+  <text x="455" y="222" class="txt">GPIO26  -> I2S_BCLK (PCM5102A BCK)</text>
+  <text x="455" y="244" class="txt">GPIO25  -> I2S_WS   (PCM5102A LCK)</text>
+  <text x="455" y="266" class="txt">GPIO22  -> I2S_DOUT (PCM5102A DIN)</text>
+  <text x="455" y="294" class="txt">GPIO21  -> I2C_SDA  (RDA5807M / Touch)</text>
+  <text x="455" y="316" class="txt">GPIO19  -> I2C_SCL  (RDA5807M / Touch)</text>
+  <text x="455" y="344" class="txt">GPIO23  -> TFT_MOSI (VSPI)</text>
+  <text x="455" y="366" class="txt">GPIO18  -> TFT_SCLK (VSPI)</text>
+  <text x="455" y="388" class="txt">GPIO5   -> TFT_CS   | GPIO16 -> DC</text>
+  <text x="455" y="410" class="txt">GPIO17  -> TFT_RST  | GPIO4  -> BL</text>
+  <text x="455" y="438" class="txt">GPIO15  -> SD_CS    | GPIO13 -> MOSI</text>
+  <text x="455" y="460" class="txt">GPIO12  -> SD_MISO  | GPIO14 -> SCLK</text>
+  <text x="455" y="488" class="txt">GPIO32  -> BTN_PLAY | GPIO33 -> NEXT</text>
+  <text x="455" y="510" class="txt">GPIO27  -> BTN_PREV (Active LOW)</text>
+  <text x="455" y="544" class="mut">Bare board works immediately via USB + Wi-Fi!</text>
+
+  <rect x="40" y="130" width="310" height="120" class="box-purple"/>
+  <text x="60" y="160" class="hdr">GY-PCM5102 I2S DAC (Optional)</text>
+  <text x="60" y="185" class="txt">VIN -> 3.3V | GND -> GND | SCK -> GND</text>
+  <text x="60" y="207" class="txt">BCK -> GPIO26 | LCK -> GPIO25</text>
+  <text x="60" y="229" class="txt">DIN -> GPIO22</text>
+
+  <rect x="40" y="285" width="310" height="115" class="box"/>
+  <text x="60" y="315" class="hdr">RDA5807M FM Tuner (Optional)</text>
+  <text x="60" y="340" class="txt">VCC -> 3.3V | GND -> GND</text>
+  <text x="60" y="362" class="txt">SDA -> GPIO21 | SCL -> GPIO19</text>
+  <text x="60" y="384" class="mut">Auto-detected on boot; simulated if absent</text>
+
+  <rect x="40" y="435" width="310" height="115" class="box"/>
+  <text x="60" y="465" class="hdr">Tactile Buttons (Optional)</text>
+  <text x="60" y="490" class="txt">PLAY -> GPIO32 to GND</text>
+  <text x="60" y="512" class="txt">NEXT -> GPIO33 to GND</text>
+  <text x="60" y="534" class="txt">PREV -> GPIO27 to GND</text>
+
+  <rect x="850" y="130" width="310" height="175" class="box-blue"/>
+  <text x="870" y="160" class="hdr">2.8" SPI TFT (Optional)</text>
+  <text x="870" y="185" class="txt">VCC -> 3.3V | GND -> GND</text>
+  <text x="870" y="207" class="txt">MOSI -> GPIO23 | SCK -> GPIO18</text>
+  <text x="870" y="229" class="txt">CS   -> GPIO5  | DC  -> GPIO16</text>
+  <text x="870" y="251" class="txt">RST  -> GPIO17 | LED -> GPIO4</text>
+  <text x="870" y="280" class="mut">Set ENABLE_TFT_DISPLAY = 1</text>
+
+  <rect x="850" y="345" width="310" height="165" class="box-green"/>
+  <text x="870" y="375" class="hdr">SPI microSD Module (Optional)</text>
+  <text x="870" y="400" class="txt">VCC -> 3.3V/5V | GND -> GND</text>
+  <text x="870" y="422" class="txt">CS  -> GPIO15  | MOSI -> GPIO13</text>
+  <text x="870" y="444" class="txt">MISO -> GPIO12 | SCLK -> GPIO14</text>
+  <text x="870" y="473" class="mut">Set ENABLE_SD_CARD = 1</text>
+
+  <path d="M 350 190 L 430 235" class="wire-orange" marker-end="url(#arr-o)"/>
+  <path d="M 350 340 L 430 305" class="wire" marker-end="url(#arr-b)"/>
+  <path d="M 350 490 L 430 495" class="wire" marker-end="url(#arr-b)"/>
+  <path d="M 770 365 L 850 220" class="wire" marker-end="url(#arr-b)"/>
+  <path d="M 770 445 L 850 425" class="wire-green" marker-end="url(#arr-g)"/>
+
+</svg>

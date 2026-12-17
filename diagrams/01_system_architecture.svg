@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+
+  <style>
+    .bg { fill: #0d1117; }
+    .grid { stroke: #161b22; stroke-width: 1; }
+    .title { font: 700 22px 'Inter', system-ui, sans-serif; fill: #f0f6fc; }
+    .subtitle { font: 400 13px 'Inter', system-ui, sans-serif; fill: #8b949e; }
+    .box { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 10; }
+    .box-accent { fill: #1c2128; stroke: #e07a38; stroke-width: 2; rx: 10; }
+    .box-blue { fill: #151d2a; stroke: #58a6ff; stroke-width: 1.5; rx: 10; }
+    .box-green { fill: #132119; stroke: #3fb950; stroke-width: 1.5; rx: 10; }
+    .box-purple { fill: #1d1829; stroke: #a371f7; stroke-width: 1.5; rx: 10; }
+    .hdr { font: 700 14px 'Inter', system-ui, sans-serif; fill: #f0f6fc; }
+    .txt { font: 400 10.5px 'JetBrains Mono', monospace, sans-serif; fill: #c9d1d9; }
+    .mut { font: 400 11px 'Inter', system-ui, sans-serif; fill: #8b949e; }
+    .tag { font: 700 11px 'JetBrains Mono', monospace, sans-serif; fill: #e07a38; }
+    .wire { stroke: #58a6ff; stroke-width: 2; fill: none; }
+    .wire-orange { stroke: #e07a38; stroke-width: 2; fill: none; }
+    .wire-green { stroke: #3fb950; stroke-width: 2; fill: none; }
+    .wire-gray { stroke: #6e7681; stroke-width: 1.5; stroke-dasharray: 5,4; fill: none; }
+  </style>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e07a38"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+<rect class="bg" width="1200" height="680"/>
+<text x="32" y="42" class="title">01 · PocketPlay (RONDO M1) System Architecture</text>
+<text x="32" y="64" class="subtitle">Dual-Core ESP32-S31 / ESP32 DevKit Audio Pipeline, Storage, Wireless & Display Interfaces</text>
+
+  <!-- Center SoC -->
+  <rect x="390" y="200" width="420" height="270" class="box-accent"/>
+  <text x="414" y="232" class="tag">MAIN CONTROLLER (U1)</text>
+  <text x="414" y="256" class="hdr">ESP32-S31-WROOM-3 / ESP32 DevKit</text>
+  <text x="414" y="284" class="txt">• Dual-Core 320MHz RISC-V (16MB Flash/PSRAM)</text>
+  <text x="414" y="306" class="txt">• Core 0: Wi-Fi 6 HTTP, OTA, Input, Storage</text>
+  <text x="414" y="328" class="txt">• Core 1: 5-Band Biquad EQ + I2S DMA (44.1kHz)</text>
+  <text x="414" y="350" class="txt">• Native BT Classic A2DP + BLE 5.4 LE Audio</text>
+  <text x="414" y="372" class="txt">• Hardware 2D PPA + JPEG Decoder (480x320)</text>
+  <text x="414" y="394" class="txt">• USB 2.0 High-Speed OTG (UAC Audio + MSC)</text>
+  <rect x="414" y="416" width="372" height="36" class="box"/>
+  <text x="428" y="439" class="txt">Buses: I2S0 | LP_I2C0 (400kHz) | SDIO | SPI2</text>
+
+  <!-- Left: Storage & Inputs -->
+  <rect x="40" y="120" width="290" height="120" class="box-blue"/>
+  <text x="60" y="148" class="hdr">microSD Storage (J6 · TF-015)</text>
+  <text x="60" y="172" class="txt">4-bit SDIO (GPIO20..25)</text>
+  <text x="60" y="192" class="txt">FAT32 / exFAT · MP3, WAV, FLAC</text>
+  <text x="60" y="212" class="mut">Hot-eject detect + ID3v2 APIC parser</text>
+
+  <rect x="40" y="280" width="290" height="120" class="box"/>
+  <text x="60" y="308" class="hdr">Tactile Control Deck (SW1..6)</text>
+  <text x="60" y="332" class="txt">Play/Pause, Next, Prev, Vol+/-, Home</text>
+  <text x="60" y="352" class="txt">GPIO0..5 (25ms debounce + Hold)</text>
+  <text x="60" y="372" class="mut">Alps 160gf tactile switches + Slide Hold</text>
+
+  <rect x="40" y="440" width="290" height="130" class="box-green"/>
+  <text x="60" y="468" class="hdr">USB-C &amp; Power Path (J1, U2, U3)</text>
+  <text x="60" y="492" class="txt">USB_DP / USB_DM (Pin 40/41)</text>
+  <text x="60" y="512" class="txt">BQ24075 Charger + MAX17048 Gauge</text>
+  <text x="60" y="532" class="txt">1800 mAh LiPo -> 3.3V Buck + 5V Boost</text>
+
+  <!-- Right: Display & Audio -->
+  <rect x="870" y="120" width="290" height="140" class="box-blue"/>
+  <text x="890" y="148" class="hdr">2.8" 480x320 IPS Display (J5)</text>
+  <text x="890" y="172" class="txt">ST7796S SPI2 / LCD_CAM (40-80 MHz)</text>
+  <text x="890" y="192" class="txt">FT6236 / GT911 Capacitive Touch</text>
+  <text x="890" y="212" class="txt">PWM Backlight (GPIO15) + 0.8mm Glass</text>
+  <text x="890" y="234" class="mut">LVGL 9.2 UI (60 fps via 2D PPA)</text>
+
+  <rect x="870" y="295" width="290" height="135" class="box-purple"/>
+  <text x="890" y="323" class="hdr">Hi-Fi Audio Output (U4, J3)</text>
+  <text x="890" y="347" class="txt">PCM5102A / ES8388 (I2S0 @ 44.1kHz)</text>
+  <text x="890" y="367" class="txt">BCLK, WS, DOUT, MCLK (GPIO42..46)</text>
+  <text x="890" y="387" class="txt">3.5mm Headphone / Line Out (J3)</text>
+  <text x="890" y="409" class="mut">+ Wireless BT A2DP / USB-C UAC</text>
+
+  <rect x="870" y="465" width="290" height="105" class="box"/>
+  <text x="890" y="493" class="hdr">FM Radio Tuner (J4 · RDA5807M)</text>
+  <text x="890" y="517" class="txt">I2C Addr 0x10 / 0x11 (400 kHz)</text>
+  <text x="890" y="537" class="txt">76-108 MHz + RSSI + RDS + Antenna</text>
+
+  <!-- Wires -->
+  <path d="M 330 180 L 390 250" class="wire" marker-end="url(#arr-b)"/>
+  <path d="M 330 340 L 390 340" class="wire" marker-end="url(#arr-b)"/>
+  <path d="M 330 500 L 390 420" class="wire-green" marker-end="url(#arr-g)"/>
+  <path d="M 810 250 L 870 190" class="wire" marker-end="url(#arr-b)"/>
+  <path d="M 810 350 L 870 350" class="wire-orange" marker-end="url(#arr-o)"/>
+  <path d="M 810 420 L 870 515" class="wire" marker-end="url(#arr-b)"/>
+
+</svg>

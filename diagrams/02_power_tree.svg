@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+
+  <style>
+    .bg { fill: #0d1117; }
+    .grid { stroke: #161b22; stroke-width: 1; }
+    .title { font: 700 22px 'Inter', system-ui, sans-serif; fill: #f0f6fc; }
+    .subtitle { font: 400 13px 'Inter', system-ui, sans-serif; fill: #8b949e; }
+    .box { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 10; }
+    .box-accent { fill: #1c2128; stroke: #e07a38; stroke-width: 2; rx: 10; }
+    .box-blue { fill: #151d2a; stroke: #58a6ff; stroke-width: 1.5; rx: 10; }
+    .box-green { fill: #132119; stroke: #3fb950; stroke-width: 1.5; rx: 10; }
+    .box-purple { fill: #1d1829; stroke: #a371f7; stroke-width: 1.5; rx: 10; }
+    .hdr { font: 700 14px 'Inter', system-ui, sans-serif; fill: #f0f6fc; }
+    .txt { font: 400 10.5px 'JetBrains Mono', monospace, sans-serif; fill: #c9d1d9; }
+    .mut { font: 400 11px 'Inter', system-ui, sans-serif; fill: #8b949e; }
+    .tag { font: 700 11px 'JetBrains Mono', monospace, sans-serif; fill: #e07a38; }
+    .wire { stroke: #58a6ff; stroke-width: 2; fill: none; }
+    .wire-orange { stroke: #e07a38; stroke-width: 2; fill: none; }
+    .wire-green { stroke: #3fb950; stroke-width: 2; fill: none; }
+    .wire-gray { stroke: #6e7681; stroke-width: 1.5; stroke-dasharray: 5,4; fill: none; }
+  </style>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e07a38"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+<rect class="bg" width="1200" height="600"/>
+<text x="32" y="42" class="title">02 · Power Path, Charging & Thermal Budget</text>
+<text x="32" y="64" class="subtitle">TI BQ24075 Dynamic Power-Path Management + 1800 mAh LiPo + 3.3V / 5V Regulation</text>
+
+  <rect x="40" y="140" width="210" height="130" class="box-green"/>
+  <text x="60" y="170" class="hdr">USB-C Input (J1)</text>
+  <text x="60" y="195" class="txt">VBUS: 5.0V (up to 1.5A)</text>
+  <text x="60" y="218" class="txt">USBLC6-2SC6 ESD</text>
+  <text x="60" y="241" class="mut">FUSB302B PD DR_Swap</text>
+
+  <rect x="310" y="120" width="250" height="170" class="box-accent"/>
+  <text x="330" y="150" class="tag">POWER PATH PMIC (U2)</text>
+  <text x="330" y="174" class="hdr">TI BQ24075RGT</text>
+  <text x="330" y="200" class="txt">• Dynamic Power Path (SYS)</text>
+  <text x="330" y="222" class="txt">• CC/CV 4.20V ±1% Charge</text>
+  <text x="330" y="244" class="txt">• 10k NTC Thermal Cutoff</text>
+  <text x="330" y="266" class="txt">• CHG_STAT -> GPIO49</text>
+
+  <rect x="310" y="350" width="250" height="130" class="box-blue"/>
+  <text x="330" y="380" class="hdr">1800 mAh LiPo Pack (J2)</text>
+  <text x="330" y="405" class="txt">3.7V Nominal (3.3V - 4.2V)</text>
+  <text x="330" y="428" class="txt">MAX17048 I2C Fuel Gauge</text>
+  <text x="330" y="451" class="mut">Target: 16h BT / 18h Wired</text>
+
+  <rect x="640" y="110" width="240" height="140" class="box"/>
+  <text x="660" y="140" class="hdr">3.3V Main Rail (U3)</text>
+  <text x="660" y="165" class="txt">Buck / LDO (800 mA max)</text>
+  <text x="660" y="188" class="txt">ESP32-S31: ~85-160 mA</text>
+  <text x="660" y="211" class="txt">TFT + SD + Audio: ~90 mA</text>
+  <text x="660" y="232" class="mut">Deep Sleep: &lt;150 uA</text>
+
+  <rect x="640" y="290" width="240" height="130" class="box-purple"/>
+  <text x="660" y="320" class="hdr">5.0V OTG Boost</text>
+  <text x="660" y="345" class="txt">TPS61099 Sync Boost</text>
+  <text x="660" y="368" class="txt">VBUS_OUT -> USB-C DAC</text>
+  <text x="660" y="391" class="mut">Enabled only in UAC Host mode</text>
+
+  <rect x="940" y="110" width="220" height="310" class="box"/>
+  <text x="960" y="140" class="hdr">Load Budget (Typical)</text>
+  <text x="960" y="175" class="txt">MCU (Active):   85 mA</text>
+  <text x="960" y="200" class="txt">BT A2DP TX:     35 mA</text>
+  <text x="960" y="225" class="txt">TFT (50% BL):   45 mA</text>
+  <text x="960" y="250" class="txt">TFT (Off):       0 mA</text>
+  <text x="960" y="275" class="txt">PCM5102A DAC:   18 mA</text>
+  <text x="960" y="300" class="txt">microSD Read:   22 mA</text>
+  <text x="960" y="335" class="tag">Screen Off Avg: ~110 mA</text>
+  <text x="960" y="360" class="tag">Screen On Avg:  ~185 mA</text>
+  <text x="960" y="390" class="mut">Skin Temp Limit: &lt;=43 C</text>
+
+  <path d="M 250 205 L 310 205" class="wire-green" marker-end="url(#arr-g)"/>
+  <path d="M 435 290 L 435 350" class="wire" marker-end="url(#arr-b)"/>
+  <path d="M 560 180 L 640 180" class="wire-orange" marker-end="url(#arr-o)"/>
+  <path d="M 560 240 L 640 345" class="wire-orange" marker-end="url(#arr-o)"/>
+  <path d="M 880 180 L 940 180" class="wire" marker-end="url(#arr-b)"/>
+  <path d="M 880 355 L 940 355" class="wire" marker-end="url(#arr-b)"/>
+
+</svg>
